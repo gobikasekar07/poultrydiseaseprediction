@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register · Healthy Hen</title>
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand"><span class="logo">🐔</span><h1 class="brand-title">Healthy Hen</h1></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a class="active" href="/register">Register</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="overlay">
+    <section class="card auth">
+      <h2>Create Account</h2>
+      <form id="registerForm" class="form">
+        <label for="role">Register as</label>
+        <select id="role" required>
+          <option value="user">Poultry Owner</option>
+          <option value="student">Veterinary Student</option>
+        </select>
+
+        <label for="userid">User ID</label>
+        <input id="userid" type="text" required />
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required />
+
+        <label for="confirm">Confirm Password</label>
+        <input id="confirm" type="password" required />
+
+        <button type="submit" class="btn primary full">Register</button>
+      </form>
+    </section>
+  </main>
+  <script src="/js/script.js"></script>
+
+</body>
+</html>

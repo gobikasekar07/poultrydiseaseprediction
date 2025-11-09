@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vet Student · Healthy Hen</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo">🐔</span>
+      <h1 class="brand-title">Healthy Hen</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a class="active" href="/student-dashboard">Student</a></li>
+        <li><a href="/login">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="overlay">
+    <section class="toolbar card">
+      <div class="grid two">
+        <div>
+          <h2>Veterinary Student Library</h2>
+          <p class="muted">Filter by category or search by name.</p>
+        </div>
+        <div class="grid two gap-s">
+          <select id="catFilter">
+            <option value="all">All</option>
+            <option value="Viral">Viral</option>
+            <option value="Bacterial">Bacterial</option>
+            <option value="Parasitic">Parasitic</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="Search..." />
+        </div>
+      </div>
+    </section>
+
+    <section id="diseaseGrid" class="grid three"></section>
+  </main>
+
+  <script src="/js/script.js"></script>
+
+  <!-- ✅ FIXED SCRIPT FOR LOADING DISEASE IMAGES -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const diseaseGrid = document.getElementById("diseaseGrid");
+
+      const diseases = [
+        { name: "Coccidiosis", category: "Parasitic", img: "/assets/images/coccidiosis.jpg", desc: "Bloody droppings, weakness, and weight loss." },
+        { name: "Newcastle Disease", category: "Viral", img: "/assets/images/newcastle.jpg", desc: "Respiratory distress, greenish droppings." },
+        { name: "Salmonellosis", category: "Bacterial", img: "/assets/images/salmonellosis.jpg", desc: "Diarrhea and dehydration." },
+        { name: "Fowlpox", category: "Viral", img: "/assets/images/fowlpox.jpg", desc: "Scabby lesions on comb and wattles." },
+        { name: "Avian Influenza", category: "Viral", img: "/assets/images/avianinfluenza.jpg", desc: "Coughing, sneezing, drop in egg production." }
+      ];
+
+      diseaseGrid.innerHTML = diseases.map(d => `
+        <div class="card">
+          <img src="${d.img}" alt="${d.name}" style="width:100%; border-radius:12px;">
+          <h3>${d.name}</h3>
+          <p>${d.desc}</p>
+          <span class="tag">${d.category}</span>
+        </div>
+      `).join("");
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Healthy Hen</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo">🐔</span>
+      <h1 class="brand-title">Healthy Hen</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/register">Register</a></li>
+        <li><a class="active" href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="overlay">
+    <section class="card">
+      <h2>Contact Us</h2>
+      <p class="tagline">We’re here for poultry owners and vet students.</p>
+
+      <div class="grid two">
+        <div class="card soft">
+          <h3>Support</h3>
+          <p><b>Email:</b> support@healthyhen.com</p>
+          <p><b>Phone:</b> +91 98765 43210</p>
+          <p><b>Address:</b> KSM Poultry Farm, Namakkal</p>
+        </div>
+
+        <form class="card soft form" id="contactForm">
+          <h3>Send a Message</h3>
+          <label for="name">Your Name</label>
+          <input id="name" type="text" required />
+
+          <label for="email">Your Email</label>
+          <input id="email" type="email" required />
+
+          <label for="msg">Message</label>
+          <textarea id="msg" rows="4" required></textarea>
+
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

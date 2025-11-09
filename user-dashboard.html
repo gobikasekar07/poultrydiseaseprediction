@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard · Healthy Hen</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f8fa;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background-color: #ffcc00;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-title {
+      display: inline-block;
+      margin-left: 10px;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+    }
+    .nav-links a.active {
+      color: #d35400;
+    }
+    .overlay {
+      padding: 20px;
+    }
+    .grid.two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .muted {
+      color: #777;
+    }
+    .preview img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+    .guesses p {
+      margin: 5px 0;
+    }
+    .bullets li {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand"><span class="logo">🐔</span><h1 class="brand-title">Healthy Hen</h1></div>
+    <nav>
+      <ul class="nav-links">
+  <li><a href="/">Home</a></li>
+  <li><a class="active" href="/user-dashboard">Dashboard</a></li>
+  <li><a href="/login">Logout</a></li>
+</ul>
+
+    </nav>
+  </header>
+
+  <main class="overlay">
+    <!-- Upload Section -->
+    <section class="grid two">
+      <article class="card">
+        <h2>Upload / Take Photo</h2>
+        <input id="imgInput" type="file" accept="image/*" capture="environment">
+        <p class="muted">Upload a clear hen photo for better suggestions.</p>
+        <div id="previewWrap" class="preview hidden">
+          <img id="previewImg" alt="preview">
+        </div>
+      </article>
+
+      <article id="resultCard" class="card">
+        <h2>Disease Analysis</h2>
+        <p class="muted" id="analysisDescription">Upload an image to analyze for diseases.</p>
+        <div id="guessList" class="guesses">
+          <div class="empty-state">
+            <p>No image analyzed yet</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Upload a chicken photo to get disease analysis</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- History Section -->
+    <section class="card">
+      <h3>History (This Device)</h3>
+      <div id="history" class="history-grid"></div>
+    </section>
+
+    <!-- Quick Remedies + Vet Section -->
+    <section class="grid two">
+      <article class="card">
+        <h2>Quick Remedies</h2>
+        <ul id="quickList" class="bullets"></ul>
+      </article>
+
+      <article class="card">
+        <h2>Nearby Veterinary Doctors</h2>
+        <ul class="bullets">
+          <li>Dr. Aravind — Namakkal • <a href="tel:+919876543210">Call</a></li>
+          <li>Dr. Priya — Salem • <a href="tel:+919876543211">Call</a></li>
+          <li>Dr. Kumar — Coimbatore • <a href="tel:+919876543212">Call</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const imgInput = document.getElementById('imgInput');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewImg = document.getElementById('previewImg');
+    const guessList = document.getElementById('guessList');
+    const analysisDescription = document.getElementById('analysisDescription');
+    const quickList = document.getElementById('quickList');
+    const historyDiv = document.getElementById('history');
+
+    imgInput.addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
+
+      // Preview image
+      const reader = new FileReader();
+      reader.onload = () => {
+        previewWrap.classList.remove('hidden');
+        previewImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+
+      // Send to backend
+      const formData = new FormData();
+      formData.append('image', file);
+
+      analysisDescription.textContent = "Analyzing image...";
+      guessList.innerHTML = "<p>🔄 Please wait...</p>";
+
+      try {
+        const res = await fetch("http://127.0.0.1:5000/api/predict", {
+          method: "POST",
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.prediction) {
+          analysisDescription.textContent = "Prediction Result:";
+          guessList.innerHTML = `<p><strong>${data.prediction}</strong> (${data.confidence})</p>`;
+
+          // Add to history
+          const imgEl = document.createElement('img');
+          imgEl.src = reader.result;
+          imgEl.style.width = "100px";
+          imgEl.style.margin = "5px";
+          historyDiv.appendChild(imgEl);
+
+          // Remedies
+          quickList.innerHTML = "";
+          (data.remedies || []).forEach(r => {
+            const li = document.createElement('li');
+            li.textContent = r;
+            quickList.appendChild(li);
+          });
+        } else {
+          guessList.innerHTML = "<p>❌ Error analyzing image</p>";
+        }
+      } catch (err) {
+        console.error(err);
+        guessList.innerHTML = "<p>⚠️ Server not reachable. Run Flask app first.</p>";
+      }
+    });
+  </script>
+</body>
+</html>
